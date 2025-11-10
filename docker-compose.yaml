@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  php:
+    build: ./gestion_scolarite
+    container_name: gestion_scolarite
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gestion_scolarite:/var/www/html
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 3705
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin_gestion_scolarite
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      MYSQL_ROOT_PASSWORD: 3705
+    depends_on:
+      - mysql
+
+volumes:
+  db_data:
